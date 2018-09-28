@@ -1,6 +1,5 @@
 # Welcome to the VisionCloud wiki!
 ## Table of Contents
-***
 * ## [Introduction]()
 * ## [Installation]()
 * ## [Configuration]()
