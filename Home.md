@@ -4,7 +4,7 @@
 
 * ### [Introduction]()
 * ### [Installation]()
-* ### [VisionCloud Config]()
+* ### [Configuration]()
 * ### [Classification]()
      - #### [Data Preprocessing]()
      - #### [Model Training]()
