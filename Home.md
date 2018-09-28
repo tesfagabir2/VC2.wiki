@@ -1,6 +1,6 @@
-Welcome to the VisionCloud wiki!
+# Welcome to the VisionCloud wiki!
 
-Outline:
+## Outline:
 
 * [Introduction]()
 * [Installation]()
