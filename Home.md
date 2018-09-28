@@ -1,17 +1,17 @@
 # Welcome to the VisionCloud wiki!
 
-## Outline:
+## Outline
 
-* [Introduction]()
-* [Installation]()
-* [Classification]()
-     - [Data Preprocessing]()
-     - [Model Training]()
-     - [Model Evaluation]()
-     - [Inference]()
-* [Object Detection]()
-     - [Data Preprocessing]()
-     - [Model Training]()
-     - [Model Evaluation]()
-     - [Inference]()
-* [Editing Config File]()
+* ### [Introduction]()
+* ### [Installation]()
+* ### [Classification]()
+     - ### [Data Preprocessing]()
+     - ### [Model Training]()
+     - ### [Model Evaluation]()
+     - ### [Inference]()
+* ### [Object Detection]()
+     - ### [Data Preprocessing]()
+     - ### [Model Training]()
+     - ### [Model Evaluation]()
+     - ### [Inference]()
+* ### [Editing Config File]()
