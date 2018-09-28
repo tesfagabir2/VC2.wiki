@@ -3,7 +3,15 @@ Welcome to the VisionCloud wiki!
 Outline:
 
 * [Introduction]()
-* [Setup]()
-* [Classification Pipeline]()
-* [Object Detection Pipeline]()
+* [Installation]()
+* [Classification]()
+      - [Data Preprocessing]()
+      - [Model Training]()
+      - [Model Evaluation]()
+      - [Inference]()
+* [Object Detection]()
+     - [Data Preprocessing]()
+     - [Model Training]()
+     - [Model Evaluation]()
+     - [Inference]()
 * [Editing Config File]()
