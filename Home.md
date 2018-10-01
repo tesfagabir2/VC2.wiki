@@ -9,8 +9,7 @@ This section gives a general overview of the VisionCloud project.
 All the installation requirements and steps are described here.
 * ## [Configuration]()
 This explains all the configuration options before the program is run.
-* ## [Classification]()
-The information related to image classification tasks of the project is presented here.
+* ## [Classification](): The information related to image classification tasks of the project is presented here.
 - ### *[Data Preprocessing]()*
 - ### *[Model Training]()*
 - ### *[Model Evaluation]()*
