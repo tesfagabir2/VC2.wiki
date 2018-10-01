@@ -18,8 +18,8 @@ The information related to image classification tasks of the project is presente
 - ### *[Graph Export]()*
 - ## [Object Detection]()
 This mainly describes the information related to the image object detection tasks.
-     - ### *[Data Preprocessing]()*
-     - ### *[Model Training]()*
-     - ### *[Model Evaluation]()*
-     - ### *[Inference]()*
-     - ### *[Graph Export]()*
+- ### *[Data Preprocessing]()*
+- ### *[Model Training]()*
+- ### *[Model Evaluation]()*
+- ### *[Inference]()*
+- ### *[Graph Export]()*
