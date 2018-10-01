@@ -1,4 +1,3 @@
-## Pipeline Environment Setup
 To setup your own environment, do the following steps:
 
 1. Create a new virtual environment if needed:
