@@ -42,7 +42,7 @@ dataset = {
 ```
 | Option | Data Type | Possible Values | Sample | Description |
 | ------ | --------- | --------------- | ------ | ----------- |
-| *dataset_name* | *string* | Any | *food* | Name of the dataset |
+| `dataset_name` | `string` | Any | `food` | Name of the dataset |
 | *dataset_root_dir* | *string* | Any | */home/test/data/* | Dataset root full path |
 | *dataset_raw_dir* | *string* |  | */home/test/data/PNG_Images/* | Raw/unpreprocessed images path |
 | *dataset_preprocessed_dir* | *string* | Any | */home/test/data/preprocessed/* | Preprocessed images path |
