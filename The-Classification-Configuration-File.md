@@ -40,25 +40,27 @@ dataset = {
         'salt_and_pepper': '0.0,1.0,0.005',
 }
 ```
+The description of for each entry is given in the following table.
+
 | Option | Data Type | Possible Values | Sample | Description |
 | ------ | --------- | --------------- | ------ | ----------- |
 | `dataset_name` | `string` | Any | `food` | Name of the dataset |
-| *dataset_root_dir* | *string* | Any | */home/test/data/* | Dataset root full path |
-| *dataset_raw_dir* | *string* |  | */home/test/data/PNG_Images/* | Raw/unpreprocessed images path |
-| *dataset_preprocessed_dir* | *string* | Any | */home/test/data/preprocessed/* | Preprocessed images path |
-| *image_format* | *string* | {png, jpg} | *png* | Format of images (png, jpg, etc.) |
-| *pretrained_ckpts_dir* | *string* | Any | */home/test/model/pretrained/* | Pretrained model checkpoint path |
-| *labels_filename* | *string* | Any | *labels.txt* | Class Labels filename |
-| *file_pattern* | *string* | Any | *food_%s_*.tfrecord* | TFRecord filenames pattern |
-| *dataset_split_names* | *string* | *train,validation,test* | *train,validation,test* | Comma separated dataset splits |
-| *test_percent* | *float* | `0.0<=x<=1.0` | *0.1* | Test dataset split percentage |
-| *validation_percent* | *float* | `0.0<=x<=1.0` | *0.1* | Validation split percentage |
-| *random_seed* | *int* | Any including `None` | 1 | Random number used to split dataset. If `None`, it takes random seed |
-| *num_shards* | *int* | Any | 10 | Number of shards per dataset split |
-| *dataset_config_filename* | *string* | Any | *dataset_config.json* | Dataset config filename |
-| *resize_dim* | *int* | `x>=0` | *299* | Resize Dimension of images while keep aspect ratio |
-| *num_images_per_class* | *int* | `x>=0` | 1000 | Number of images per class. If `0`, it takes all the images |
-| *flip_left_right* | *string* | Any | `0.5` | Flip left-right augmentation and comma-separated parameter (Percentage of images flipped)|
-| *gaussian_blur* | *string* | Any | `0.1,5.0` | Gaussian blur augmentation and comma-separated parameters (Percentge of images blurred and `max_sigma` value) |
-| *brightness* | *string* | Any | `0.2,0.5` | Brightness augmentation and comma-separated parameters (Percentage of images brightened and `max_brightness` value) |
-| *salt_and_pepper* | *string* | Any | `0.1,0.5,0.005` | Salt and pepper noise augmentation and comma-separated parameters (% of images, `salt_vs_pepper` ratio and `max_noise` values) |
+| `dataset_root_dir` | `string` | Any | `/home/test/data/` | Dataset root full path |
+| `dataset_raw_dir` | `string` |  | `/home/test/data/PNG_Images/` | Raw/unpreprocessed images path |
+| `dataset_preprocessed_dir` | `string` | Any | `/home/test/data/preprocessed/` | Preprocessed images path |
+| `image_format` | `string` | {png, jpg} | `png` | Format of images (png, jpg, etc.) |
+| `pretrained_ckpts_dir` | `string` | Any | `/home/test/model/pretrained/` | Pretrained model checkpoint path |
+| `labels_filename` | `string` | Any | `labels.txt` | Class Labels filename |
+| `file_pattern` | `string` | Any | `food_%s_*.tfrecord` | TFRecord filenames pattern |
+| `dataset_split_names` | `string` | `train,validation,test` | `train,validation,test` | Comma separated dataset splits |
+| `test_percent` | `float` | `0.0<=x<=1.0` | `0.1` | Test dataset split percentage |
+| `validation_percent` | `float` | `0.0<=x<=1.0` | `0.1` | Validation split percentage |
+| `random_seed` | `int` | Any including `None` | 1 | Random number used to split dataset. If `None`, it takes random seed |
+| `num_shards` | `int` | Any | 10 | Number of shards per dataset split |
+| `dataset_config_filename` | `string` | Any | `dataset_config.json` | Dataset config filename |
+| `resize_dim` | `int` | `x>=0` | `299` | Resize Dimension of images while keep aspect ratio |
+| `num_images_per_class` | `int` | `x>=0` | 1000 | Number of images per class. If `0`, it takes all the images |
+| `flip_left_right` | `string` | Any | `0.5` | Flip left-right augmentation and comma-separated parameter (Percentage of images flipped)|
+| `gaussian_blur` | `string` | Any | `0.1,5.0` | Gaussian blur augmentation and comma-separated parameters (Percentge of images blurred and `max_sigma` value) |
+| `brightness` | `string` | Any | `0.2,0.5` | Brightness augmentation and comma-separated parameters (Percentage of images brightened and `max_brightness` value) |
+| `salt_and_pepper` | `string` | Any | `0.1,0.5,0.005` | Salt and pepper noise augmentation and comma-separated parameters (% of images, `salt_vs_pepper` ratio and `max_noise` values) |
