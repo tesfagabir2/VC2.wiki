@@ -67,7 +67,32 @@ The description of for each entry is given in the following table.
 
 ## Model Retraining
 ```python
-#Here
+retrain = [
+        {
+            'num_clones': 1,
+            'clone_on_cpu': False,
+            'train_dir': '/path/to/train/dir',
+            'dataset_dir': '/path/to/preprocessed/dataset/dir',
+            'dataset_name': 'dataset_name',
+            'dataset_split_name_train': 'train',
+            'dataset_split_name_val': 'validation',
+            'model_name': 'model_name',
+            'checkpoint_path': /path/to/pretrained/model/checkpoint,
+            'checkpoint_url': 'url for a pretrained checkpoint',
+            'checkpoint_exclude_scopes': 'comma separated scopes to be excluded from retraining',
+            'trainable_scopes': 'Scopes to be trained', # Comment this to train all nodes
+            'train_image_size': 299,
+            'batch_size': 64,
+            'max_number_of_steps': 100,
+            #'saver_max_to_keep': 10, #Comment out to keep all checkpoints
+            'log_every_n_steps': 10,
+            'save_summaries_secs': 100,
+            'save_interval_secs': 100,
+            'per_process_gpu_memory_fraction': 0.95,
+            'add_image_summaries': False,
+            'run': True
+            },
+        ]
 ```
 Each entry above is explained in the table below:
 
@@ -83,7 +108,7 @@ Each entry above is explained in the table below:
 | `model_name` | `string` | Any | `inception_v3` | Model name |
 | `checkpoint_path` | `string` | Any | `/home/test/models/pretrained/` | Checkpoint path where it can be used as a warm start |
 | `checkpoint_url` | `string` | Any | http://download.tensorflow.org/models/inception_v3_2016_08_28.tar.gz | Pretrained model checkpoint url |
-| `checkpoint_exclude_scopes` | `string` | Any | *InceptionV3/Logits,InceptionV3/AuxLogits* | Comma separated model nodes not to be restored |
+| `checkpoint_exclude_scopes` | `string` | Any | `InceptionV3/Logits,InceptionV3/AuxLogits` | Comma separated model nodes not to be restored |
 | `trainable_scopes` | `string` | Any | `InceptionV3/Logits,InceptionV3/AuxLogits` | Comma separated model nodes that are retrained. If commented out, all trainable nodes are used |
 | `batch_size` | `int` | `x>=1` | `32` | Image batch size |
 | `max_number_of_steps` | `int` | `x>=1` | `10000` | Maximum number of steps to be retrained |
@@ -92,5 +117,5 @@ Each entry above is explained in the table below:
 | `save_summaries_secs` | `int` | `x>=0` | `30` | Interval(in secs) where summaries are saved to file |
 | `save_interval_secs` | `int` | `x>=0` | `60` | Interval (in secs) where checkpoints are saved to file |
 | `per_process_gpu_memory_fraction` | `float` | `0.0<=x<=1.0` |  | Fraction of gpu memory to be utilized during retraining |
-| `add_image_summaries` | `bool` | {True, False | `False` | Whether image summaries are saved or not |
+| `add_image_summaries` | `bool` | {True, False} | `False` | Whether image summaries are saved or not |
 | `run` | `bool` | {True, False} | `True` | Whether to run retraining |
