@@ -10,7 +10,11 @@ For any classification task, a user has to first edit this config file before ru
 
 ## Data Preprocessing 
 
-This part configures the information about the input dataset, dataset splits, and augmentation. The format is as follows:
+This part configures the information about the input dataset, dataset splits, and augmentation. Once the config entries are filled, we can run the following command to preprocess the data and make data splits:
+
+`python cloud_vision.app`
+
+The format is as follows:
 
 ```python
 dataset = {
@@ -66,6 +70,10 @@ The description of for each entry is given in the following table.
 | `salt_and_pepper` | `string` | Any | `0.1,0.5,0.005` | Salt and pepper noise augmentation and comma-separated parameters (% of images, `salt_vs_pepper` ratio and `max_noise` values) |
 
 ## Model Retraining
+This section of the config contains the information related with classification model retraining. Once all the appropriate information is entered, then we can run the model retraining as follows:
+
+`python cloud_vision.app --retrain`
+
 ```python
 retrain = [
         {
