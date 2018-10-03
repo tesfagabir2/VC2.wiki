@@ -8,7 +8,7 @@ For example, if your dataset is stored in `images` directory, and you have three
 
 For any classification task, a user has to first edit this config file before running the program. The following subsections explain all the entries in the file:
 
-## Data Preprocessing: 
+## Data Preprocessing 
 
 This part configures the information about the input dataset, dataset splits, and augmentation. The format is as follows:
 
