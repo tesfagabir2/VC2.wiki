@@ -127,3 +127,110 @@ Each entry above is explained in the table below:
 | `per_process_gpu_memory_fraction` | `float` | `0.0<=x<=1.0` |  | Fraction of gpu memory to be utilized during retraining |
 | `add_image_summaries` | `bool` | {True, False} | `False` | Whether image summaries are saved or not |
 | `run` | `bool` | {True, False} | `True` | Whether to run retraining |
+
+## Model Evaluation
+This part of the config is input an information related to the model evaluation. It also has a part that is used to export the best model graph.
+
+Once the config is edited, the following command is used to run the model evaluation:
+
+`python vision_cloud.app --evaluate`
+
+```python
+evaluate = [
+        {
+            'run_on_cpu': False,
+            'dataset_dir': /path/to/preprocessed/dataset/dir,
+            'dataset_name': dataset_name,
+            'labels_filename': labels_filename,
+            'dataset_config_filename': dataset_config_filename,
+            'checkpoint_path': '/path/to/model/checkpoint',
+            'eval_dir': '/path/to/eval/dir',
+            'model_name': 'model_name',
+            'eval_image_size': 299,
+            'batch_size': 32,
+            'max_num_batches': 0,
+
+            #'dataset_split_names': 'train,validation',
+            'dataset_split_names': 'validation',
+            'start_checkpoint': 0,
+            'dump_misclassified_val': False,
+            'validate': False,
+
+            'dataset_split_name_val': 'validation',
+            'eval_metric_tag': 'Accuracy',
+            'eval_mode': 'max',
+            'remove_non_optimal_ckpts': False,
+            'get_optimal_ckpt': False,
+
+            'dataset_split_name_test': 'test',
+            'ckpt_path_test': '/path/to/checkpoint/to/be/tested',
+            'dump_misclassified_test': False,
+            'test': False,
+            ...
+       }
+]
+```
+
+The description is given in the following table:
+
+| Option | Data Type | Possible Values | Sample | Description |
+| ------ | --------- | --------------- | ------ | ----------- |
+| `run_on_cpu` | `bool` | {True, False} | `False` | Whether to run the evaluation of CPU |
+| `dataset_dir` | `string` | Any | `/home/test/data/preprocessed/` | Dataset location/path |
+| `dataset_name` | `string` | Any | `food` | Dataset name |
+| `labels_filename` | `string` | Any | `labels.txt` | Class labels filename |
+| `dataset_config_filename` | `string` | Any | `dataset_config.json` | Dataset config filename |
+| `checkpoint_path` | `string` | Any | `/home/test/models/retrained/` | Model checkpoint path |
+| `eval_dir` | `string` | Any | `/home/models/retrained/eval/` | Evaluation results path |
+| `model_name` | `string` | Any | `inception_v3` | Model name |
+| `eval_image_size` | `int` | `x>0` | `299` | Evaluation image size |
+| `batch_size` | `int` | `x>0` | `32` | Evaluation batch size |
+| `max_num_batches` | `int` | `x>0` | 2 | Maximum number of batches to be evaluated. If `0`, all batches are used |
+| `dataset_split_names` | `string` | {train,validation} | *train,validation* | Dataset split names where the models are evaluated |
+| `start_checkpoint` | `int` | `x>=0` | 0 | Starting checkpoint number |
+| `dump_misclassified_val` | `bool` | {True,False} | *True* | Whether to dump all validation set misclassified images info to text files |
+| `validate` | `bool` | {True,False} | `True` | Whether to validate model's checkpoints |
+| `dataset_split_name_val` | `string` | {train, validation, test} | `validation` | Dataset validation set split name |
+| `eval_metric_tag` | `string` | {accuracy, loss, etc.} | `accuracy` | Metric used for evaluation |
+| `eval_mode` | `string` | {min, max} | `max` | Mode used to evaluate different model checkpoints |
+| `remove_non_optimal_ckpts` | `bool` | {True,False} | `True` | Whether to remove all non-optimal checkpoints |
+| `get_optimal_ckpt` | `bool` | {True,False} | `True` | Whether to get optimal checkpoint from all the saved checkpoints |
+| `dataset_split_name_test` | `string` | {train,validation,test} | `test` | Dataset test set split name |
+| `ckpt_path_test` | `string` | Any | `/home/models/retrained/train/` | Path of the model to be tested. If empty string, latest checkpoint used from `checkpoint_path` |
+| `dump_misclassified_test` | `bool` | {True,False} | `True` | Whether to dump all test set misclassified images info to text files |
+| `test` | `bool` | {True,False} | `True` | Whether to test the final performance of the model |
+
+Model Graph Export and DLC Conversion
+This is part of the config which is used to export and freeze a given model graph. It also enables the graph to be converted to Snapdragon Neural Processing Engine (SNPE) `dlc` format. It also has a way of creating model versioning to be used for Jenkins and model serving. Finally it may also notify a user through email after all the operation is done.
+
+The command used to run the model export is included as part of the evaluation. So the command is the same as that of model evaluation which is:
+
+`python vision_cloud.app --evaluate`
+
+```python
+evaluate = [
+      {
+            ...
+            #Model Exporting
+            'model_path': '', 
+            'input_node_names': 'input',
+            'output_node_names': 'InceptionV3/Predictions/Reshape_1',
+            'freeze_batch_size': 1,
+            'input_dim': '299,299,3',
+            'snpe_activation_path': '/snpe/activation/script/path',
+            'dlc_export_script_filename': 'dlc_export.sh',
+            'dlc_export': True,
+            'export': True,
+            'notify': True,
+
+            #Model Versioning
+            'jenkins_dir': '/home/jenkins/model_releases/jenkins',
+            'serving_dir': '/home/jenkins/model_releases/serving',
+            'others_dir': '/home/jenkins/model_releases/others',
+            'create_version': False,
+
+            'run': True
+       }
+]
+```
+
