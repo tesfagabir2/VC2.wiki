@@ -67,9 +67,10 @@ The description of for each entry is given in the following table.
 
 ## Model Retraining
 ```python
-
+#Here
 ```
 Each entry above is explained in the table below:
+
 | Option | Data Type | Possible Values | Sample | Description |
 | ------ | --------- | --------------- | ------ | ----------- |
 | `num_clones` | `int` | `x>=1` | 4 | Number of clones for distributed retraining |
