@@ -2,70 +2,63 @@ Any operation on the VisionCloud is controlled through a config file. As there a
 
 Config File Location: `vision_cloud/data/config_classifier.py`
 
+Before you start editing the config, input dataset/images are stored in a directory in which each subdirectory will be the class name.
+
+For example, if your dataset is stored in `images` directory, and you have three classes (`class1`, `class2` and `class3`), then the images for each class are saved in `images/class1`, `images/class2` and `images/class3`. 
+
 For any classification task, a user has to first edit this config file before running the program. The following subsections explain all the entries in the file:
 
-## Data Preprocessing
+## Data Preprocessing: 
+
+This part configures the information about the input dataset, dataset splits, and augmentation. The format is as follows:
 
 ```python
-
 dataset = {
-        #The name of the dataset to load.
         'dataset_name': 'food',
-        ##Raw Data Directory
-        #'dataset_raw_dir': 's3://whr-gpo-sagemaker-testing/Vision_Data/Training/PNG_Images',
-        'dataset_raw_dir': 's3://whr-gpo-sagemaker-testing/WO_Cavity_Validation/Post Corrected/',
-        #'dataset_raw_test_dir': 's3://whr-gpo-sagemaker-testing/Vision_Data/ChallengeTestSet',
-        #'dataset_raw_test_dir': 's3://whr-gpo-sagemaker-testing/Consumer_Test/Testing/PNG_Images',
-        'dataset_raw_test_dir': 's3://whr-gpo-sagemaker-testing/WO_Cavity_Validation/Post Corrected/',
-        ##Image Format
+        #'dataset_raw_dir': '/path/to/images',
+        'dataset_raw_test_dir': '/path/to/images',
         'image_format': 'jpg',
-        ##Preprocessed Data Directory
-        #'dataset_preprocessed_dir': '/home/tesmeh/WHP/projects/CTO/data/cto_24/preprocessed_user_exp3',
-        'dataset_preprocessed_dir': '/home/tesmeh/WHP/venvs/output_new/data',
-        ##Pretrained Models Checkpoints
-        'pretrained_ckpts_dir': '/home/tesmeh/WHP/projects/CTO/models/pretrained/inception_v3_2016_08_28',
-        ##The filename where dataset labels are stored.
+        #'dataset_preprocessed_dir': '/path/to/preprocessed/tfrecord/data',
+        'pretrained_ckpts_dir': '/path/to/pretrained/ckpts/dir',
         'labels_filename': 'labels.txt',
-        ##File pattern for the converted and split datasets
         'file_pattern': 'food_%s_*.tfrecord',
-        ##Dataset split names
         'dataset_split_names': 'train,validation,test',
-        ##Train splits file path
-        #'train_split_path': '/home/tesmeh/WHP/projects/CTO/data/cto_24/preprocessed_user_exp3/list_train_images.txt',
-        'train_split_path': '/home/tesmeh/WHP/venvs/output_new/data/list_train_images.txt',
-        ##Validation splits file path
-        #'val_split_path': '/home/tesmeh/WHP/projects/CTO/data/cto_24/preprocessed_user_exp3/list_val_images.txt',
-        'val_split_path': '/home/tesmeh/WHP/venvs/output_new/data/list_val_images.txt',
-        ##Test splits file path
-        #'test_split_path': '/home/tesmeh/WHP/projects/CTO/data/cto_24/preprocessed_user_exp3/list_test_images.txt',
-        'test_split_path': '/home/tesmeh/WHP/venvs/output_new/data/list_test_images.txt',
+        'train_split_path': '/path/to/train/data/split',
+        'val_split_path': '/path/to/validation/data/split',
+        'test_split_path': '/path/to/test/data/split',
         'use_fixed_splits': False,
-        ##Percent of testing data
         'test_percent': 1.0,
-        ##Percent of validation data
         'validation_percent': 0.0,
-        ##Seed for repeatability.
         'random_seed': None,
-        ##The number of shards per dataset split.
         'num_shards': 10,
-        ##Dataset config file
         'dataset_config_filename': 'dataset_config.json',
-        ##Resize image before converting
-        'resize_dim': 299, #Make it 0 if no resize is needed
-
-        ####Data Augmentation methods#######
-        ##Number of images per class
-        'num_images_per_class': 0, #Make it 0 to take all images.
-        #Data Augmentation methods used to balance classes
-        'balance_aug_methods': 'left_right_flip,gaussian_blur,brighten,salt_and_pepper',
-        #Flip_left_right
-        'flip_left_right': '0.0', #[0.0, 1.0] Images to be flipped
-        ##Add Gaussian Blur
-        'gaussian_blur': '0.0,5.0', #Images %[0.0, 1.0], max_sigma[0.0, max_sigma)
-        #Add Brightness
-        'brightness': '0.0,0.5', #Images %[0.0, 1.0], max_brightness[0.0, 1.0]
-        #Add Salt and Pepper Noise
-        'salt_and_pepper': '0.0,1.0,0.005', #Images %[0.0, 1.0], salt_vs_pepper[0.0,1.0], max_noise[0.0,1.0]
-        }
-
+        'resize_dim': 299,
+        'num_images_per_class': 0,
+        'flip_left_right': '0.0',
+        'gaussian_blur': '0.0,5.0',
+        'brightness': '0.0,0.5',
+        'salt_and_pepper': '0.0,1.0,0.005',
+}
 ```
+| Option | Data Type | Possible Values | Sample | Description |
+| ------ | --------- | --------------- | ------ | ----------- |
+| *dataset_name* | *string* | Any | *food* | Name of the dataset |
+| *dataset_root_dir* | *string* | Any | */home/test/data/* | Dataset root full path |
+| *dataset_raw_dir* | *string* |  | */home/test/data/PNG_Images/* | Raw/unpreprocessed images path |
+| *dataset_preprocessed_dir* | *string* | Any | */home/test/data/preprocessed/* | Preprocessed images path |
+| *image_format* | *string* | {png, jpg} | *png* | Format of images (png, jpg, etc.) |
+| *pretrained_ckpts_dir* | *string* | Any | */home/test/model/pretrained/* | Pretrained model checkpoint path |
+| *labels_filename* | *string* | Any | *labels.txt* | Class Labels filename |
+| *file_pattern* | *string* | Any | *food_%s_*.tfrecord* | TFRecord filenames pattern |
+| *dataset_split_names* | *string* | *train,validation,test* | *train,validation,test* | Comma separated dataset splits |
+| *test_percent* | *float* | `0.0<=x<=1.0` | *0.1* | Test dataset split percentage |
+| *validation_percent* | *float* | `0.0<=x<=1.0` | *0.1* | Validation split percentage |
+| *random_seed* | *int* | Any including `None` | 1 | Random number used to split dataset. If `None`, it takes random seed |
+| *num_shards* | *int* | Any | 10 | Number of shards per dataset split |
+| *dataset_config_filename* | *string* | Any | *dataset_config.json* | Dataset config filename |
+| *resize_dim* | *int* | `x>=0` | *299* | Resize Dimension of images while keep aspect ratio |
+| *num_images_per_class* | *int* | `x>=0` | 1000 | Number of images per class. If `0`, it takes all the images |
+| *flip_left_right* | *string* | Any | `0.5` | Flip left-right augmentation and comma-separated parameter (Percentage of images flipped)|
+| *gaussian_blur* | *string* | Any | `0.1,5.0` | Gaussian blur augmentation and comma-separated parameters (Percentge of images blurred and `max_sigma` value) |
+| *brightness* | *string* | Any | `0.2,0.5` | Brightness augmentation and comma-separated parameters (Percentage of images brightened and `max_brightness` value) |
+| *salt_and_pepper* | *string* | Any | `0.1,0.5,0.005` | Salt and pepper noise augmentation and comma-separated parameters (% of images, `salt_vs_pepper` ratio and `max_noise` values) |
