@@ -70,7 +70,8 @@ The description of for each entry is given in the following table.
 
 ```
 Each entry above is explained in the table below:
-
+| Option | Data Type | Possible Values | Sample | Description |
+| ------ | --------- | --------------- | ------ | ----------- |
 | `num_clones` | `int` | `x>=1` | 4 | Number of clones for distributed retraining |
 | `clone_on_cpu` | `bool` | {True, False} | `True` | Whether cloning is done on CPU/GPU |
 | `train_dir` | `string` | Any | `/home/test/models/retrained/train/` | Path where the retrained model checkpoints are saved |
