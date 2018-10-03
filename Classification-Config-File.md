@@ -200,7 +200,8 @@ The description is given in the following table:
 | `dump_misclassified_test` | `bool` | {True,False} | `True` | Whether to dump all test set misclassified images info to text files |
 | `test` | `bool` | {True,False} | `True` | Whether to test the final performance of the model |
 
-Model Graph Export and DLC Conversion
+## Model Graph Export and DLC Conversion
+
 This is part of the config which is used to export and freeze a given model graph. It also enables the graph to be converted to Snapdragon Neural Processing Engine (SNPE) `dlc` format. It also has a way of creating model versioning to be used for Jenkins and model serving. Finally it may also notify a user through email after all the operation is done.
 
 The command used to run the model export is included as part of the evaluation. So the command is the same as that of model evaluation which is:
