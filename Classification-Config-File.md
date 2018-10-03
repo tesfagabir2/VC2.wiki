@@ -235,17 +235,21 @@ evaluate = [
 ```
 
 The description for the entries is explained in the table below:
-| Category | Option | Data Type | Possible Values | Sample | Description |
-| -------- | ------ | --------- | --------------- | ------ | ----------- |
-| evaluate | *model_path* | *string* | Any | */home/models/retrained/train/* | Path of the model to be evaluated. If empty string, the latest checkpoint from the `checkpoint_path` option is used |
-| evaluate | *input_node_names* | *string* | Any | *input* | Comma-separated input node names for the `dlc` model |
-| evaluate | *output_node_names* | *string* | Any | *InceptionV3/Predictions/Reshape_1* | Comma-separated output node names for the `dlc` model |
-| evaluate | *freeze_batch_size* | *int* | `x>0` | *1* | Batch size of the input layer for the frozen model graph |
-| evaluate | *input_dim* | *string* | Any | *299,299,3* | Comma-separated dimensions of the input layer for the `dlc` model |
-| evaluate | *dlc_export* | *bool* | {True,False} | *True* | Whether to export a model to `dlc` format |
-| evaluate | *export* | *bool* | {True,False} | *True* | Whether to export the model graph and its weights |
-| evaluate | *notify* | *bool* | {True,False} | *True* | Whether to notify by email to user when the retraining is completed |
-| evaluate | *jenkins_dir* | ** | Any | */home/test/models/jenkins/* | A path where models with versions to be used for Jenkins |
-| evaluate | *serving_dir* | ** | Any | */home/test/models/serving/* | A path where models are saved with different versions for serving |
+
+| Option | Data Type | Possible Values | Sample | Description |
+| ------ | --------- | --------------- | ------ | ----------- |
+| `model_path` | `string` | Any | `/home/models/retrained/train/` | Path of the model to be evaluated. If empty string, the latest checkpoint from the `checkpoint_path` option is used |
+| `input_node_names` | `string` | Any | `input` | Comma-separated input node names for the `dlc` model |
+| `output_node_names` | `string` | Any | `InceptionV3/Predictions/Reshape_1` | Comma-separated output node names for the `dlc` model |
+| `freeze_batch_size` | `int` | `x>0` | `1` | Batch size of the input layer for the frozen model graph |
+| `input_dim` | `string` | Any | `299,299,3` | Comma-separated dimensions of the input layer for the `dlc` model |
+| `dlc_export` | `bool` | {True,False} | `True` | Whether to export a model to `dlc` format |
+| `export` | `bool` | {True,False} | `True` | Whether to export the model graph and its weights |
+| `notify` | `bool` | {True,False} | `True` | Whether to notify by email to user when the retraining is completed |
+| `jenkins_dir` | `string` | Any | `/home/test/models/jenkins/` | A path where models with versions to be used for Jenkins |
+| `serving_dir` | `string` | Any | `/home/test/models/serving/` | A path where models are saved with different versions for serving |
+| `others_dir` | `string` | Any | `/home/test/models/others/` | A path where all the info of a model is saved |
+| `create_version` | `bool` | {True,False} | `True` | Whether to create a new model version for release |
+| `run` | `bool` | {True,False} | `True` | Whether to run the whole model evaluation |
 
 
