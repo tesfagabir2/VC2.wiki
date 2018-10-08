@@ -4,22 +4,17 @@ VisionCloud is a python project that is used to retrain different pretrained cla
 
 ## Table of Contents
 * ## [Introduction]()
-This section gives a general overview of the VisionCloud project.
 * ## [Installation]()
-All the installation requirements and steps are described here.
 * ## [Using the Configuration File]()
-This explains all the configuration options before the program is run.
 * ## [Classification]()
-The information related to image classification tasks of the project is presented here.
-- ### *[Data Preprocessing]()*
-- ### *[Model Training]()*
-- ### *[Model Evaluation]()*
-- ### *[Inference]()*
-- ### *[Graph Export]()*
-- ## [Object Detection]()
-This mainly describes the information related to the image object detection tasks.
-- ### *[Data Preprocessing]()*
-- ### *[Model Training]()*
-- ### *[Model Evaluation]()*
-- ### *[Inference]()*
-- ### *[Graph Export]()*
+    - ### *[Data Preprocessing]()*
+    - ### *[Model Training]()*
+    - ### *[Model Evaluation]()*
+    - ### *[Inference]()*
+    - ### *[Graph Export]()*
+* ## [Object Detection]()
+    - ### *[Data Preprocessing]()*
+    - ### *[Model Training]()*
+    - ### *[Model Evaluation]()*
+    - ### *[Inference]()*
+    - ### *[Graph Export]()*
