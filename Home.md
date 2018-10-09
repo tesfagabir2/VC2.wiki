@@ -6,8 +6,8 @@ VisionCloud is a python project that is used to retrain different pretrained cla
 * ## [Introduction](https://github.whirlpool.com/Rebel/VisionCloud/wiki/0.-Introduction)
 * ## [Installation](https://github.whirlpool.com/Rebel/VisionCloud/wiki/1.-Installation)
 * ## [Classification](https://github.whirlpool.com/Rebel/VisionCloud/wiki/2.-Classification)
-    - ### *[Configuration File](https://github.whirlpool.com/Rebel/VisionCloud/wiki/2.0-Configuration-File)*
-    - ### *[Data Preprocessing](https://github.whirlpool.com/Rebel/VisionCloud/wiki/2.1-Data-Preprocessing)*
+    - ### [Configuration File](https://github.whirlpool.com/Rebel/VisionCloud/wiki/2.0-Configuration-File)
+    - ### [Data Preprocessing](https://github.whirlpool.com/Rebel/VisionCloud/wiki/2.1-Data-Preprocessing)
     - ### *[Model Retraining](https://github.whirlpool.com/Rebel/VisionCloud/wiki/2.2-Model-Retraining)*
     - ### *[Model Evaluation](https://github.whirlpool.com/Rebel/VisionCloud/wiki/2.3-Model-Evaluation)*
     - ### *[Model Graph Export](https://github.whirlpool.com/Rebel/VisionCloud/wiki/2.4-Model-Graph-Export)*
